@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const exportScale = customScale || (isMobile ? 3.5 : 4.0);
+        const exportScale = customScale || (isMobile ? 4.5 : 6.0);
 
         return await html2canvas(coverSheet, {
             scale: exportScale,
@@ -407,6 +407,232 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    async function loadLogoPngDataUrl(imgEl) {
+        if (!imgEl || !imgEl.src) return null;
+
+        try {
+            const response = await fetch(imgEl.src, { cache: 'no-cache' });
+            if (response.ok) {
+                const blob = await response.blob();
+                return await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            }
+        } catch {
+            // Fall through to full-resolution canvas extraction
+        }
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = imgEl.naturalWidth;
+            tempCanvas.height = imgEl.naturalHeight;
+            const ctx = tempCanvas.getContext('2d');
+            if (ctx) {
+                ctx.drawImage(imgEl, 0, 0);
+                return tempCanvas.toDataURL('image/png', 1.0);
+            }
+        }
+        return null;
+    }
+
+    function extractVisualLines(el, isUppercase) {
+        const lines = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        const range = document.createRange();
+        const cs = getComputedStyle(el);
+        const lineThreshold = Math.max(3, parseFloat(cs.fontSize) * 0.35);
+
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+            const parentEl = textNode.parentElement;
+            if (!parentEl || parentEl.classList.contains('hidden')) continue;
+            const rawText = textNode.nodeValue || '';
+            if (!rawText.trim()) continue;
+
+            // Ensure a space separates adjacent inline spans (e.g. .info-label and .info-value)
+            const needsLeadingSpace = lines.length > 0 && parentEl.classList.contains('info-value');
+
+            for (let i = 0; i < rawText.length; i++) {
+                range.setStart(textNode, i);
+                range.setEnd(textNode, i + 1);
+                const rect = range.getBoundingClientRect();
+                if (rect.width === 0 && rect.height === 0) continue;
+
+                const ch = isUppercase ? rawText[i].toUpperCase() : rawText[i];
+                let targetLine = lines.find(line => Math.abs(line.top - rect.top) <= lineThreshold);
+                if (!targetLine) {
+                    targetLine = { top: rect.top, bottom: rect.bottom, text: '' };
+                    lines.push(targetLine);
+                } else {
+                    targetLine.top = Math.min(targetLine.top, rect.top);
+                    targetLine.bottom = Math.max(targetLine.bottom, rect.bottom);
+                }
+
+                if (needsLeadingSpace && i === 0 && targetLine.text && !targetLine.text.endsWith(' ')) {
+                    targetLine.text += ' ';
+                }
+                targetLine.text += ch;
+            }
+        }
+
+        return lines
+            .map(line => ({ ...line, text: line.text.replace(/\s+/g, ' ').trim() }))
+            .filter(line => line.text.length > 0);
+    }
+
+    async function buildVectorPdf() {
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+        }
+
+        const jsPdfConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+        if (!jsPdfConstructor) {
+            throw new Error('jsPDF not available');
+        }
+
+        const sandbox = document.createElement('div');
+        sandbox.style.position = 'fixed';
+        sandbox.style.left = '-10000px';
+        sandbox.style.top = '0';
+        sandbox.style.width = '794px';
+        sandbox.style.height = '1123px';
+        sandbox.style.visibility = 'hidden';
+        sandbox.style.pointerEvents = 'none';
+        sandbox.style.zIndex = '-1';
+
+        const clonedSheet = coverSheet.cloneNode(true);
+        clonedSheet.style.zoom = '1';
+        clonedSheet.style.transform = 'none';
+        clonedSheet.style.webkitTransform = 'none';
+        clonedSheet.style.position = 'relative';
+        clonedSheet.style.left = '0';
+        clonedSheet.style.top = '0';
+        clonedSheet.style.margin = '0';
+
+        sandbox.appendChild(clonedSheet);
+        document.body.appendChild(sandbox);
+
+        try {
+            const allText = clonedSheet.innerText || '';
+            if (!/^[\u0000-\u00ff]*$/.test(allText)) {
+                return null; // Fall back to ultra-high-DPI raster for non-Latin-1 scripts
+            }
+
+            const sheetRect = clonedSheet.getBoundingClientRect();
+            const pxToMmX = 210 / sheetRect.width;
+            const pxToMmY = 297 / sheetRect.height;
+
+            const pdf = new jsPdfConstructor({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4',
+                compress: true,
+                floatPrecision: 16
+            });
+
+            // Crisp white paper base
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(0, 0, 210, 297, 'F');
+
+            // 1. Vector borders (exact CSS border-box alignment)
+            const borderTargets = [
+                clonedSheet.querySelector('#pageBorder'),
+                clonedSheet.querySelector('#coverContent')
+            ];
+            pdf.setDrawColor(0, 0, 0);
+            borderTargets.forEach(el => {
+                if (!el) return;
+                const cs = getComputedStyle(el);
+                const borderPx = parseFloat(cs.borderTopWidth) || 0;
+                if (borderPx <= 0 || cs.borderTopStyle === 'none') return;
+
+                const r = el.getBoundingClientRect();
+                const bwMm = borderPx * pxToMmX;
+                const x = (r.left - sheetRect.left) * pxToMmX + bwMm / 2;
+                const y = (r.top - sheetRect.top) * pxToMmY + bwMm / 2;
+                const w = r.width * pxToMmX - bwMm;
+                const h = r.height * pxToMmY - bwMm;
+                pdf.setLineWidth(bwMm);
+                pdf.rect(x, y, w, h, 'S');
+            });
+
+            // 2. Original uncompressed PNG logo embedded directly without resampling
+            const logoEl = clonedSheet.querySelector('#prevLogo');
+            if (logoEl) {
+                const logoDataUrl = await loadLogoPngDataUrl(logoEl);
+                if (logoDataUrl) {
+                    const lr = logoEl.getBoundingClientRect();
+                    pdf.addImage(
+                        logoDataUrl,
+                        'PNG',
+                        (lr.left - sheetRect.left) * pxToMmX,
+                        (lr.top - sheetRect.top) * pxToMmY,
+                        lr.width * pxToMmX,
+                        lr.height * pxToMmY,
+                        undefined,
+                        'NONE'
+                    );
+                }
+            }
+
+            // 3. Infinite-resolution vector text matching DOM line positions
+            const textIds = [
+                'prevLabName',
+                'prevDocType',
+                'prevDegreeBranch',
+                'prevSemester',
+                'prevSubmittedByLabel',
+                'prevStudentNameRow',
+                'prevRegNoRow',
+                'prevGroupRow',
+                'prevSectionRow',
+                'prevDepartment',
+                'prevUniversity',
+                'prevAddress'
+            ];
+
+            pdf.setTextColor(0, 0, 0);
+            textIds.forEach(id => {
+                const el = clonedSheet.querySelector(`#${id}`);
+                if (!el || el.classList.contains('hidden')) return;
+
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden') return;
+
+                const elRect = el.getBoundingClientRect();
+                if (elRect.width === 0 || elRect.height === 0) return;
+
+                const fontSizePx = parseFloat(cs.fontSize) || 18;
+                const fontSizePt = fontSizePx * 0.75;
+                const weightNum = parseInt(cs.fontWeight, 10);
+                const isBold = cs.fontWeight === 'bold' || (!Number.isNaN(weightNum) && weightNum >= 600);
+                const isUppercase = cs.textTransform === 'uppercase';
+
+                const lines = extractVisualLines(el, isUppercase);
+                if (!lines.length) return;
+
+                const centerXMm = ((elRect.left - sheetRect.left) + elRect.width / 2) * pxToMmX;
+                pdf.setFont('times', isBold ? 'bold' : 'normal');
+                pdf.setFontSize(fontSizePt);
+
+                lines.forEach(line => {
+                    const topYMm = (line.top - sheetRect.top) * pxToMmY;
+                    pdf.text(line.text, centerXMm, topYMm, {
+                        align: 'center',
+                        baseline: 'top'
+                    });
+                });
+            });
+
+            return pdf;
+        } finally {
+            sandbox.remove();
+        }
+    }
+
     function getSafeFileName() {
         const raw = labNameInput.value.trim() || 'Lab';
         const sanitized = raw.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').slice(0, 50);
@@ -424,22 +650,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const baseFileName = getSafeFileName();
 
         try {
-            const canvas = await generateA4Canvas();
+            let pdf = null;
+            try {
+                pdf = await buildVectorPdf();
+            } catch (vectorErr) {
+                console.warn('Vector PDF fallback to high-DPI canvas:', vectorErr);
+            }
 
-            const imgData = canvas.toDataURL('image/png', 1.0);
-            const jsPdfConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
-            const pdf = new jsPdfConstructor({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
-                compress: true,
-                floatPrecision: 16
-            });
+            if (!pdf) {
+                const canvas = await generateA4Canvas();
+                const imgData = canvas.toDataURL('image/png', 1.0);
+                const jsPdfConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+                pdf = new jsPdfConstructor({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4',
+                    compress: true,
+                    floatPrecision: 16
+                });
+                pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'NONE');
+            }
 
-            pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
             pdf.save(`${baseFileName}.pdf`);
-            recordExportAnalytics('pdf');
-
             setTimeout(autoClearAfterDownload, 300);
         } catch (err) {
             console.error('PDF export failed:', err);
