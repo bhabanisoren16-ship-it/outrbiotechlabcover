@@ -78,7 +78,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         prevDegreeBranch.textContent = formattedBranch;
 
-        prevSemester.textContent = semesterInput.value.trim() || '3RD SEMESTER';
+        const semVal = semesterInput.value.trim();
+        if (semVal) {
+            prevSemester.textContent = semVal;
+            prevSemester.classList.remove('hidden');
+            semesterInput.classList.remove('is-placeholder');
+        } else {
+            prevSemester.textContent = '';
+            prevSemester.classList.add('hidden');
+            semesterInput.classList.add('is-placeholder');
+        }
 
         prevSubmittedByLabel.textContent = submittedByLabelInput.value.trim() || 'SUBMITTED BY :';
         
@@ -154,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         labNameInput.value = '';
         docTypeInput.value = 'LAB RECORD';
         degreeBranchInput.value = '';
-        semesterInput.value = '3RD SEMESTER';
+        semesterInput.value = '';
         submittedByLabelInput.value = 'SUBMITTED BY :';
         studentNameInput.value = '';
         regNoInput.value = '';

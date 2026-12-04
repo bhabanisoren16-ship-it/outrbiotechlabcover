@@ -1,35 +1,29 @@
 /* ==========================================================================
    OUTR LAB COVER GENERATOR - STYLESHEET
-   Glassmorphism App UI + High Precision Academic A4 Cover Page Formatting
+   Minimalist Studio UI + High Precision Academic A4 Cover Page Formatting
    ========================================================================== */
 
 :root {
-    /* UI Theme Colors: Black to Royal Blue Gradient (#000000 & #3533cd) */
-    --color-primary-blue: #3533cd;
-    --color-primary-dark: #000000;
+    /* Minimalist Translucent Studio Palette over Ambient Background */
+    --color-primary-blue: #4f46e5;
+    --color-primary-dark: #060614;
     --bg-dark: #060614;
-    --bg-surface: #0e0e2a;
-    --bg-card: rgba(20, 20, 60, 0.55);
-    --bg-card-hover: rgba(30, 30, 85, 0.65);
-    --border-color: rgba(83, 81, 225, 0.32);
-    --border-focus: #6366f1;
-    --text-main: #f8fafc;
+    --bg-surface: rgba(8, 10, 26, 0.54);
+    --bg-card: rgba(10, 12, 30, 0.36);
+    --bg-card-hover: rgba(14, 16, 38, 0.44);
+    --bg-input: rgba(4, 6, 18, 0.48);
+    --bg-readonly: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.11);
+    --border-input: rgba(255, 255, 255, 0.18);
+    --border-focus: rgba(255, 255, 255, 0.60);
+    --text-main: #f4f4f5;
     --text-muted: #cbd5e1;
-    --accent-crimson: #be123c;
-    --accent-crimson-hover: #9f1239;
-    --accent-crimson-dark: #881337;
-    --accent-gold: #fbbf24;
-    --accent-gold-hover: #f59e0b;
-    --accent-gold-light: #fef08a;
-    --accent-blue: #3533cd;
-    --accent-cyan: #818cf8;
-    --accent-indigo: #6366f1;
-    --accent-emerald: #10b981;
-    --accent-amber: #f59e0b;
-    --radius-lg: 14px;
-    --radius-md: 10px;
+    --text-dim: #94a3b8;
+    --accent-indigo: #4f46e5;
+    --radius-lg: 12px;
+    --radius-md: 8px;
     --radius-sm: 6px;
-    --shadow-ui: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+    --shadow-ui: 0 8px 24px rgba(0, 0, 0, 0.45);
 
     /* A4 Dimensions (Standard 96 DPI / Canvas Scale) */
     --a4-width: 794px;
@@ -53,17 +47,9 @@ body {
     overflow-x: hidden;
     line-height: 1.5;
     position: relative;
+    -webkit-font-smoothing: antialiased;
 
-    /* ======================================================================
-       Automatic 6-Color Ambient Background System
-       Continuously cycles through 6 rich, distinct, academic & cyber palettes:
-       1. Royal Sapphire Blue (OUTR Official Academic Heritage)
-       2. Cosmic Amethyst Purple (Mystic Cyber Studio Elegance)
-       3. Electric Orchid Magenta (Vivid Cyber Neon & Modern Luxury)
-       4. Deep Cyber Indigo (Luminous Studio Violet & Signature Aesthetic)
-       5. Midnight Oceanic Teal (Deep Oceanic Cyan-Teal & Cyber Aesthetic)
-       6. Electric Ocean Cyan (Luminous Cyber Azure)
-       ====================================================================== */
+    /* Automatic 6-Color Ambient Background System */
     background: linear-gradient(
         -45deg,
         #070e38 0%,
@@ -108,19 +94,6 @@ body {
     }
 }
 
-/* Subtle Cyber Studio Grid Pattern Overlay */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-}
-
 /* ==========================================================================
    App Layout
    ========================================================================== */
@@ -135,91 +108,85 @@ body::before {
 
 /* Top Navigation Bar */
 .app-header {
-    height: 64px;
+    height: 58px;
     flex-shrink: 0;
-    background: rgba(10, 14, 35, 0.40);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-surface);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 0 22px;
     z-index: 100;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
 }
 
 .brand-logo img {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
     border-radius: 50%;
     background: #fff;
     padding: 2px;
-    border: 1px solid #6366f1;
-    box-shadow: 0 0 12px rgba(99, 102, 241, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .brand-text h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #818cf8;
-    text-shadow: 0 0 14px rgba(99, 102, 241, 0.55);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
     letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 
 .brand-text h1 span {
-    color: #818cf8;
-    text-shadow: 0 0 14px rgba(99, 102, 241, 0.55);
+    color: var(--text-main);
 }
 
 .brand-text p {
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.2;
 }
 
 .header-credit-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(99, 102, 241, 0.12);
-    border: 1px solid rgba(129, 140, 248, 0.30);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.73rem;
-    color: #cbd5e1;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    margin-left: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-left: 10px;
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    transition: all 0.2s ease;
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .header-credit-badge:hover {
-    background: rgba(99, 102, 241, 0.22);
-    border-color: #818cf8;
-    color: #ffffff;
-    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--text-muted);
 }
 
 .header-credit-badge strong {
-    color: #ffffff;
-    font-weight: 700;
-    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 /* Buttons */
@@ -230,79 +197,78 @@ body::before {
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    font-size: 0.875rem;
+    gap: 7px;
+    padding: 7px 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     white-space: nowrap;
     text-decoration: none;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg, #0ea5e9, #0284c7);
-    color: #fff;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
-}
-
-.btn-primary:hover {
-    background: linear-gradient(135deg, #0284c7, #0369a1);
-    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.50);
-    transform: translateY(-1px);
-}
-
 .btn-success {
-    background: linear-gradient(135deg, #4f46e5, #3533cd);
-    color: #fff;
-    border: 1px solid rgba(129, 140, 248, 0.35);
-    box-shadow: 0 4px 14px rgba(53, 51, 205, 0.45);
+    background: #fafafa;
+    color: #09090b;
+    border: 1px solid #fafafa;
+    font-weight: 600;
 }
 
 .btn-success:hover {
-    background: linear-gradient(135deg, #4338ca, #2e2db5);
-    box-shadow: 0 6px 18px rgba(53, 51, 205, 0.60);
-    transform: translateY(-1px);
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-primary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.06);
+    background: transparent;
     border-color: var(--border-color);
-    color: var(--text-main);
+    color: var(--text-muted);
 }
 
 .btn-secondary:hover {
-    background: rgba(53, 51, 205, 0.22);
-    border-color: #6366f1;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--text-main);
 }
 
 .btn-outline {
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.2);
-    color: var(--text-main);
+    border-color: var(--border-color);
+    color: var(--text-muted);
 }
 
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--text-main);
 }
 
 .btn-small {
-    padding: 4px 8px;
+    padding: 4px 9px;
     font-size: 0.75rem;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
     color: var(--text-muted);
     border: 1px solid var(--border-color);
     cursor: pointer;
 }
 
 .btn-small:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.12);
 }
 
 /* Workspace Layout */
@@ -315,23 +281,23 @@ body::before {
 
 /* Sidebar Controls */
 .sidebar {
-    width: 440px;
-    background: rgba(10, 14, 35, 0.38);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    width: 420px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    padding: 20px;
+    padding: 18px 20px 24px;
     gap: 16px;
 }
 
 .sidebar::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
 }
 .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 3px;
 }
 
@@ -340,100 +306,83 @@ body::before {
     align-items: center;
     justify-content: space-between;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .sidebar-header h2 {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-main);
     display: flex;
     align-items: center;
     gap: 8px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: -0.01em;
+}
+
+.sidebar-header h2 i {
+    font-size: 0.85rem;
+    color: var(--text-dim);
 }
 
 .badge {
-    background: rgba(53, 51, 205, 0.30);
-    color: #ffffff;
-    font-size: 0.7rem;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 500;
     padding: 2px 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(99, 102, 241, 0.55);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
 }
 
 /* Form Styling */
 .form-container {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 .form-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.20) 100%);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 
-        0 12px 32px -4px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: border-color 0.15s ease;
 }
 
 .form-card:hover {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(0, 0, 0, 0.18) 100%);
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: 
-        0 16px 40px -4px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 0 20px rgba(255, 255, 255, 0.08);
-    transform: translateY(-1.5px);
+    border-color: rgba(255, 255, 255, 0.13);
 }
 
 .form-card:focus-within {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.22) 100%);
-    border-color: rgba(255, 255, 255, 0.38);
-    box-shadow: 
-        0 16px 44px -4px rgba(0, 0, 0, 0.50),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 0 24px rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.20);
 }
 
 .card-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 13px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 9px;
-    margin-bottom: 4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    gap: 8px;
+    padding: 0 0 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    margin-bottom: 2px;
 }
 
 .card-title i {
-    color: #ffffff;
-    font-size: 1.05rem;
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.60));
+    color: var(--text-dim);
+    font-size: 0.85rem;
 }
 
 .card-title h3 {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.8px;
 }
 
 .form-group {
@@ -444,77 +393,56 @@ body::before {
 }
 
 .form-group label {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #f1f5f9;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     display: flex;
     align-items: center;
     gap: 5px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-/* Specially Highlighted Name Fields: Extra Bold & Clean (No Glow) */
 label[for="studentNameInput"],
 label[for="labNameInput"] {
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.86rem;
-    letter-spacing: 0.3px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-#studentNameInput,
-#labNameInput {
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.30), 0 1px 0 rgba(255, 255, 255, 0.10);
-}
-
-#studentNameInput::placeholder,
-#labNameInput::placeholder {
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text-main);
     font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
 }
 
-#studentNameInput:focus,
-#labNameInput:focus {
-    background: rgba(0, 0, 0, 0.36);
-    border-color: rgba(255, 255, 255, 0.75);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24), 0 0 18px rgba(255, 255, 255, 0.22);
-}
-
+/* Editable Inputs & Select */
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-md);
     padding: 9px 12px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
     font-family: inherit;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#studentNameInput,
+#labNameInput {
+    background-color: var(--bg-input);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--text-main);
+    font-weight: 600;
 }
 
 .form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: rgba(255, 255, 255, 0.50);
-    font-weight: 500;
+.form-group textarea::placeholder,
+#studentNameInput::placeholder,
+#labNameInput::placeholder {
+    color: var(--text-dim);
+    font-weight: 400;
 }
 
 .form-group select {
@@ -522,53 +450,63 @@ label[for="labNameInput"] {
     appearance: none !important;
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' fill='%23ffffff'%3E%3Cpolygon points='0,0 12,0 6,7'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' fill='%23a1a1aa'%3E%3Cpolygon points='0,0 12,0 6,7'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
-    background-position: right 14px center !important;
-    background-size: 11px 6.5px !important;
-    padding-right: 34px !important;
+    background-position: right 9px center !important;
+    background-size: 9px 5.5px !important;
+    padding-right: 22px !important;
 }
 
-.form-group input:hover,
+.form-group select.is-placeholder {
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+.form-group input:not([readonly]):hover,
 .form-group select:hover,
-.form-group textarea:hover {
-    background-color: rgba(0, 0, 0, 0.18);
-    border-color: rgba(255, 255, 255, 0.30);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.20), 0 0 12px rgba(255, 255, 255, 0.10);
+.form-group textarea:not([readonly]):hover {
+    border-color: rgba(255, 255, 255, 0.28);
 }
 
-.form-group input:focus,
+.form-group input:not([readonly]):focus,
 .form-group select:focus,
-.form-group textarea:focus {
+.form-group textarea:not([readonly]):focus,
+#studentNameInput:focus,
+#labNameInput:focus {
     outline: none;
-    background-color: rgba(0, 0, 0, 0.32);
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.20), 0 0 16px rgba(255, 255, 255, 0.20), inset 0 1px 2px rgba(0, 0, 0, 0.25);
-    transform: translateY(-0.5px);
+    background-color: #090a0f;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
 .form-group select:hover,
 .form-group select:focus,
 .form-group select:active {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' fill='%23ffffff'%3E%3Cpolygon points='0,0 12,0 6,7'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' fill='%23f4f4f5'%3E%3Cpolygon points='0,0 12,0 6,7'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
-    background-position: right 14px center !important;
-    background-size: 11px 6.5px !important;
+    background-position: right 9px center !important;
+    background-size: 9px 5.5px !important;
 }
 
+/* Non-Editable / Fixed Fields: quiet flat recessed look + subtle lock icon */
 .form-group input[readonly],
 .form-group textarea[readonly],
 input[readonly],
 textarea[readonly] {
-    background: rgba(0, 0, 0, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    color: rgba(255, 255, 255, 0.65);
+    background-color: var(--bg-readonly);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2371717a'%3E%3Cpath d='M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 12px 12px;
+    padding-right: 32px;
+    border: 1px dashed rgba(255, 255, 255, 0.11);
+    color: var(--text-dim);
     cursor: not-allowed !important;
     user-select: none;
-    letter-spacing: 0.5px;
-    font-weight: 600;
+    letter-spacing: 0.4px;
+    font-weight: 500;
     resize: none;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    box-shadow: none;
 }
 
 .form-group input[readonly]:hover,
@@ -580,60 +518,54 @@ input[readonly]:focus,
 textarea[readonly]:hover,
 textarea[readonly]:focus {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.20);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
-    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    background-color: var(--bg-readonly);
     cursor: not-allowed !important;
-    transform: none;
 }
 
 .form-group select option {
-    background: #0b0f24;
-    color: #f8fafc;
+    background: #111217;
+    color: #f4f4f5;
 }
 
 /* Input with Fixed Prefix */
 .input-prefix-group {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .input-prefix-group:hover {
-    background: rgba(0, 0, 0, 0.18);
-    border-color: rgba(255, 255, 255, 0.30);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.20), 0 0 12px rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.28);
 }
 
 .input-prefix-group:focus-within {
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.20), 0 0 16px rgba(255, 255, 255, 0.20), inset 0 1px 2px rgba(0, 0, 0, 0.25);
-    background: rgba(0, 0, 0, 0.32);
-    transform: translateY(-0.5px);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+    background: #090a0f;
 }
 
 .input-prefix-group .input-prefix {
     display: inline-flex;
     align-items: center;
-    padding: 9px 12px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 100%);
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
-    color: #ffffff;
-    font-size: 0.80rem;
-    font-weight: 700;
+    padding: 9px 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border-right: 1px dashed rgba(255, 255, 255, 0.14);
+    color: var(--text-dim);
+    font-size: 0.76rem;
+    font-weight: 600;
     letter-spacing: 0.4px;
     white-space: nowrap;
     user-select: none;
+    cursor: not-allowed;
     flex-shrink: 0;
 }
 
@@ -645,12 +577,11 @@ textarea[readonly]:focus {
     border: none !important;
     background: transparent !important;
     box-shadow: none !important;
-    padding: 9px 12px !important;
-    color: #ffffff !important;
-    font-size: 0.86rem !important;
-    font-weight: 600;
+    padding: 9px 11px !important;
+    color: var(--text-main) !important;
+    font-size: 0.85rem !important;
+    font-weight: 500;
     border-radius: 0 !important;
-    transform: none !important;
 }
 
 .input-prefix-group input:focus {
@@ -663,32 +594,33 @@ textarea[readonly]:focus {
 .grid-2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
+    gap: 10px;
     width: 100%;
     box-sizing: border-box;
 }
 
-/* Optimized Asymmetric Layout for Branch & Semester to prevent text truncation */
+/* Balanced Branch & Semester widths so "SELECT SEMESTER" and "3RD SEMESTER" fit cleanly */
 .grid-branch-semester {
-    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 8px;
 }
 
 .branch-prefix-group .input-prefix {
-    padding: 8px 9px;
-    font-size: 0.78rem;
-    font-weight: 700;
+    padding: 8px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
 }
 
 .branch-prefix-group input {
-    padding: 8px 9px !important;
-    font-size: 0.82rem !important;
+    padding: 8px 8px !important;
+    font-size: 0.80rem !important;
 }
 
 .semester-col select {
     padding-left: 9px !important;
-    padding-right: 28px !important;
-    font-size: 0.82rem !important;
+    padding-right: 22px !important;
+    font-size: 0.77rem !important;
+    background-position: right 8px center !important;
 }
 
 /* ==========================================================================
@@ -700,22 +632,12 @@ textarea[readonly]:focus {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 12px 18px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(14, 165, 233, 0.08));
-    border: 1px solid rgba(129, 140, 248, 0.28);
+    padding: 10px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    margin-top: 8px;
-    margin-bottom: 8px;
-    transition: all 0.25s ease;
-}
-
-.site-credit-card:hover {
-    border-color: rgba(129, 140, 248, 0.50);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35), 0 0 16px rgba(99, 102, 241, 0.25);
-    transform: translateY(-1px);
+    margin-top: 4px;
+    margin-bottom: 4px;
 }
 
 .mobile-only-credit {
@@ -734,22 +656,18 @@ textarea[readonly]:focus {
 }
 
 .credit-label {
-    font-size: 0.70rem;
-    color: #94a3b8;
+    font-size: 0.68rem;
+    color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .credit-author {
-    font-size: 0.90rem;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.6px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-    background: linear-gradient(90deg, #ffffff, #c7d2fe);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
     text-transform: uppercase;
 }
 
@@ -767,11 +685,11 @@ textarea[readonly]:focus {
 }
 
 .preview-toolbar {
-    height: 48px;
-    background: rgba(10, 14, 35, 0.35);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    height: 44px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -785,36 +703,37 @@ textarea[readonly]:focus {
 .zoom-controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: auto;
 }
 
 .zoom-btn {
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: var(--text-main);
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 0.75rem;
-    transition: all 0.15s ease;
+    font-size: 0.72rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .zoom-btn:hover {
-    background: rgba(53, 51, 205, 0.35);
-    border-color: #6366f1;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--text-main);
 }
 
 .zoom-level {
     font-size: 0.75rem;
-    color: #e2e8f0;
-    min-width: 45px;
+    color: var(--text-muted);
+    min-width: 44px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .paper-viewport {
@@ -1140,10 +1059,10 @@ textarea[readonly]:focus {
 .mobile-nav-bar {
     display: none;
     flex-shrink: 0;
-    background: rgba(10, 14, 35, 0.45);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-surface);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--border-color);
     padding: 8px 12px;
     gap: 8px;
     z-index: 90;
@@ -1154,40 +1073,38 @@ textarea[readonly]:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 9px 14px;
+    gap: 7px;
+    padding: 8px 12px;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #e2e8f0;
-    font-size: 0.86rem;
-    font-weight: 700;
-    letter-spacing: 0.2px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .mobile-tab-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
 }
 
 .mobile-tab-btn.active {
-    background: rgba(99, 102, 241, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #ffffff;
-    font-weight: 800;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--text-main);
+    font-weight: 600;
 }
 
 .mobile-tab-btn .tab-badge {
-    background: rgba(99, 102, 241, 0.30);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
     font-size: 0.65rem;
     padding: 1px 6px;
     border-radius: 4px;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .mobile-back-btn {
@@ -1195,18 +1112,18 @@ textarea[readonly]:focus {
     align-items: center;
     gap: 6px;
     margin-right: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    padding: 6px 12px;
-    font-weight: 700;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    font-weight: 500;
     border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
 .mobile-back-btn:hover {
-    background: rgba(255, 255, 255, 0.16);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
 }
 
 /* Tablet Landscape & Compact Desktop (<= 1100px) */
@@ -1272,13 +1189,13 @@ textarea[readonly]:focus {
         min-height: auto;
         height: auto;
         border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        border-bottom: 1px solid var(--border-color);
         padding: 16px 14px 20px 14px;
         overflow: visible;
         display: block !important;
-        background: rgba(10, 14, 35, 0.38);
-        backdrop-filter: blur(20px) saturate(160%);
-        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        background: var(--bg-surface);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     .sidebar.mobile-hidden {
@@ -1306,10 +1223,10 @@ textarea[readonly]:focus {
         position: sticky;
         top: 0;
         z-index: 40;
-        background: rgba(10, 14, 35, 0.40);
-        backdrop-filter: blur(20px) saturate(160%);
-        -webkit-backdrop-filter: blur(20px) saturate(160%);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--bg-surface);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        border-bottom: 1px solid var(--border-color);
     }
 
     /* Attribution card appears at top in mobile view only */
@@ -1319,20 +1236,19 @@ textarea[readonly]:focus {
         padding: 8px 14px;
         border-radius: var(--radius-sm);
         flex-shrink: 0;
-        border-color: rgba(147, 157, 255, 0.42);
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(14, 165, 233, 0.12));
+        border-color: var(--border-color);
+        background: var(--bg-card);
     }
 
     .mobile-only-credit .credit-label {
-        font-weight: 700;
-        color: #cbd5e1;
-        letter-spacing: 0.8px;
+        font-weight: 500;
+        color: var(--text-dim);
+        letter-spacing: 0.7px;
     }
 
     .mobile-only-credit .credit-author {
-        font-weight: 800;
-        letter-spacing: 0.7px;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65), 0 0 12px rgba(129, 140, 248, 0.4);
+        font-weight: 600;
+        letter-spacing: 0.5px;
     }
 
     .desktop-only-credit {
@@ -1464,78 +1380,68 @@ textarea[readonly]:focus {
         letter-spacing: 0.6px;
     }
 
-    /* Mobile Form Cards & Typography: Dynamic Background-Adaptive Glassmorphism */
+    /* Mobile Form Cards & Typography: Clean Minimalist */
     .form-card {
         padding: 14px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.22) 100%);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 14px;
-        box-shadow: 
-            0 12px 30px -4px rgba(0, 0, 0, 0.40),
-            inset 0 1px 0 rgba(255, 255, 255, 0.22),
-            0 0 0 1px rgba(255, 255, 255, 0.06);
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
     }
 
     .card-title {
         display: flex;
         align-items: center;
-        gap: 10px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.06) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        border-radius: 9px;
-        padding: 9px 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        gap: 8px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        border-radius: 0;
+        padding: 0 0 9px 0;
     }
 
     .card-title i {
-        color: #ffffff;
-        font-size: 1.05rem;
-        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
+        color: var(--text-dim);
+        font-size: 0.85rem;
         flex-shrink: 0 !important;
     }
 
     .card-title h3 {
-        font-size: 0.92rem;
-        font-weight: 800;
-        color: #ffffff;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        letter-spacing: 0.8px;
     }
 
     .form-group label {
-        font-size: 0.76rem;
-        font-weight: 700;
-        color: #f1f5f9;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
     }
 
-    /* Highlighted Name Fields on Mobile */
     label[for="studentNameInput"],
     label[for="labNameInput"] {
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: #ffffff;
-        letter-spacing: 0.6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-main);
+        letter-spacing: 0.5px;
     }
 
     #studentNameInput,
     #labNameInput {
-        font-weight: 700;
+        font-weight: 600;
         font-size: 16px;
-        color: #ffffff;
-        background: rgba(0, 0, 0, 0.30);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.30), 0 0 8px rgba(255, 255, 255, 0.08);
+        color: var(--text-main);
+        background-color: var(--bg-input);
+        border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     #studentNameInput::placeholder,
     #labNameInput::placeholder {
-        font-weight: 600;
-        color: rgba(255, 255, 255, 0.55);
+        font-weight: 400;
+        color: var(--text-dim);
     }
 
     /* Touch targets & preventing iOS Safari automatic zoom on focus */
@@ -1544,43 +1450,44 @@ textarea[readonly]:focus {
     .form-group textarea {
         font-size: 16px;
         padding: 10px 12px;
-        font-weight: 600;
-        color: #ffffff;
-        background: rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
+        font-weight: 500;
+        color: var(--text-main);
+        background-color: var(--bg-input);
+        border: 1px solid var(--border-input);
+        border-radius: var(--radius-md);
     }
 
     .form-group input[readonly],
     .form-group textarea[readonly],
     input[readonly],
     textarea[readonly] {
-        background: rgba(0, 0, 0, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.10);
-        color: rgba(255, 255, 255, 0.65);
+        background-color: var(--bg-readonly);
+        border: 1px dashed rgba(255, 255, 255, 0.11);
+        color: var(--text-dim);
+        padding-right: 32px;
         cursor: not-allowed !important;
     }
 
     .input-prefix-group {
-        background: rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-input);
+        border-radius: var(--radius-md);
         overflow: hidden;
     }
 
     .input-prefix-group .input-prefix {
         padding: 8px 10px;
-        font-size: 0.76rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
-        border-right: 1px solid rgba(255, 255, 255, 0.16);
-        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.04);
+        border-right: 1px dashed rgba(255, 255, 255, 0.14);
+        color: var(--text-dim);
         flex-shrink: 0;
     }
 
     .input-prefix-group input {
         font-size: 15px !important;
-        font-weight: 600 !important;
+        font-weight: 500 !important;
         background: transparent !important;
         padding: 8px 10px !important;
         min-width: 0 !important;
@@ -1589,36 +1496,36 @@ textarea[readonly]:focus {
 
     /* Mobile Branch & Semester Optimized Sizing */
     .grid-branch-semester {
-        grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr) !important;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
         gap: 8px !important;
     }
 
     .branch-prefix-group .input-prefix {
         padding: 8px 7px !important;
-        font-size: 0.74rem !important;
-        font-weight: 700 !important;
+        font-size: 0.72rem !important;
+        font-weight: 600 !important;
         letter-spacing: 0.3px;
         flex-shrink: 0 !important;
     }
 
     .branch-prefix-group input {
         padding: 8px 7px !important;
-        font-size: 14px !important;
-        font-weight: 600 !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
         min-width: 0 !important;
         width: 100% !important;
     }
 
     .branch-prefix-group input::placeholder {
-        font-size: 0.78rem !important;
-        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.74rem !important;
+        color: var(--text-dim);
         letter-spacing: 0.2px;
     }
 
     .semester-col select {
         padding: 8px 6px !important;
-        padding-right: 22px !important;
-        font-size: 13.5px !important;
+        padding-right: 20px !important;
+        font-size: 12.5px !important;
         background-position: right 6px center !important;
     }
 

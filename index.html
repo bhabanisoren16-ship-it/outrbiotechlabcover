@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="OUTR Lab Cover Generator">
     <meta name="twitter:description" content="Generate high quality printable A4 lab cover pages for OUTR.">
     <meta name="twitter:image" content="https://outrbiotechlabcover.vercel.app/assets/outr-logo.png">
-    <link rel="stylesheet" href="styles.css?v=8.4">
+    <link rel="stylesheet" href="styles.css?v=8.7">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,9 +132,10 @@
                             <div class="form-group semester-col">
                                 <label for="semesterInput">Semester</label>
                                 <select id="semesterInput">
+                                    <option value="" selected>SELECT SEMESTER</option>
                                     <option value="1ST SEMESTER">1ST SEMESTER</option>
                                     <option value="2ND SEMESTER">2ND SEMESTER</option>
-                                    <option value="3RD SEMESTER" selected>3RD SEMESTER</option>
+                                    <option value="3RD SEMESTER">3RD SEMESTER</option>
                                     <option value="4TH SEMESTER">4TH SEMESTER</option>
                                     <option value="5TH SEMESTER">5TH SEMESTER</option>
                                     <option value="6TH SEMESTER">6TH SEMESTER</option>
@@ -237,7 +238,7 @@
                                     <h1 class="lab-title" id="prevLabName">LAB NAME</h1>
                                     <h2 class="doc-type" id="prevDocType">LAB RECORD</h2>
                                     <h3 class="degree-branch" id="prevDegreeBranch">B.TECH</h3>
-                                    <h4 class="semester" id="prevSemester"></h4>
+                                    <h4 class="semester hidden" id="prevSemester"></h4>
                                 </div>
 
                                 <!-- Middle Student Info Section -->
@@ -284,6 +285,6 @@
 
     </div>
 
-    <script src="script.js?v=8.4"></script>
+    <script src="script.js?v=8.7"></script>
 </body>
 </html>
