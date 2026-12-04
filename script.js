@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Action Buttons
     const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-    const downloadPngBtn = document.getElementById('downloadPngBtn');
     const printBtn = document.getElementById('printBtn');
     const resetBtn = document.getElementById('resetBtn');
     const coverForm = document.getElementById('coverForm');
@@ -290,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileBackToFormBtn?.addEventListener('click', () => switchMobileTab('form'));
 
     // ==========================================================================
-    // Export Handlers (PDF, PNG, Print) - Pure Seamless In-Memory Export
+    // Export Handlers (PDF, Print) - Pure Seamless In-Memory Export
     // Zero DOM pollution: live page is never touched, no ghost sheet flash
     // ==========================================================================
 
@@ -447,54 +446,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             downloadPdfBtn.disabled = false;
             downloadPdfBtn.innerHTML = originalPdfHtml;
-        }
-    });
-
-    downloadPngBtn.addEventListener('click', async () => {
-        downloadPngBtn.blur();
-        downloadPngBtn.disabled = true;
-        const originalPngHtml = downloadPngBtn.innerHTML;
-        downloadPngBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Downloading...</span>';
-
-        await new Promise(resolve => setTimeout(resolve, 25));
-
-        const fileName = `${getSafeFileName()}.png`;
-
-        try {
-            const canvas = await generateA4Canvas();
-
-            if (canvas.toBlob) {
-                canvas.toBlob((blob) => {
-                    if (blob) {
-                        const blobUrl = URL.createObjectURL(blob);
-                        const link = document.createElement('a');
-                        link.download = fileName;
-                        link.href = blobUrl;
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                        recordExportAnalytics('png');
-                        setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-                    } else {
-                        const link = document.createElement('a');
-                        link.download = fileName;
-                        link.href = canvas.toDataURL('image/png');
-                        link.click();
-                    }
-                    setTimeout(autoClearAfterDownload, 300);
-                }, 'image/png');
-            } else {
-                const link = document.createElement('a');
-                link.download = fileName;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                setTimeout(autoClearAfterDownload, 300);
-            }
-        } catch (err) {
-            console.error('PNG export failed:', err);
-        } finally {
-            downloadPngBtn.disabled = false;
-            downloadPngBtn.innerHTML = originalPngHtml;
         }
     });
 
