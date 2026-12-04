@@ -496,7 +496,26 @@ label[for="labNameInput"] {
     background-size: 9px 5.5px !important;
 }
 
-/* Non-Editable / Fixed Fields: quiet flat recessed look + subtle lock icon */
+/* Non-Editable / Fixed Fields: quiet flat recessed look + subtle lock icon, zero click/tap/caret */
+.form-group:has(input[readonly]),
+.form-group:has(textarea[readonly]) {
+    cursor: not-allowed;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+label[for="docTypeInput"],
+label[for="submittedByLabelInput"],
+label[for="universityInput"],
+label[for="addressInput"] {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
 .form-group input[readonly],
 .form-group textarea[readonly],
 input[readonly],
@@ -510,7 +529,12 @@ textarea[readonly] {
     border: 1px dashed rgba(255, 255, 255, 0.30);
     color: rgba(241, 245, 249, 0.84);
     cursor: not-allowed !important;
+    pointer-events: none;
+    caret-color: transparent;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
     letter-spacing: 0.4px;
     font-weight: 500;
     resize: none;
@@ -572,7 +596,11 @@ textarea[readonly]:focus {
     font-weight: 600;
     letter-spacing: 0.4px;
     white-space: nowrap;
+    caret-color: transparent;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
     cursor: not-allowed;
     flex-shrink: 0;
 }
@@ -1475,6 +1503,11 @@ textarea[readonly]:focus {
         color: rgba(241, 245, 249, 0.84);
         padding-right: 32px;
         cursor: not-allowed !important;
+        pointer-events: none;
+        caret-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
     }
 
     .input-prefix-group {

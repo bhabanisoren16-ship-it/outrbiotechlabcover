@@ -138,6 +138,20 @@ document.addEventListener('DOMContentLoaded', () => {
         input.addEventListener('change', updatePreview);
     });
 
+    // Prevent any focus, caret, or tap reaction on non-editable fields and prefixes
+    [docTypeInput, submittedByLabelInput, universityInput, addressInput].forEach(el => {
+        if (!el) return;
+        el.setAttribute('aria-disabled', 'true');
+        el.addEventListener('focus', () => el.blur());
+        el.addEventListener('mousedown', (e) => e.preventDefault());
+        el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    });
+
+    document.querySelectorAll('.input-prefix').forEach(prefix => {
+        prefix.addEventListener('mousedown', (e) => e.preventDefault());
+        prefix.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    });
+
     // Smart sync: when user enters/changes Branch (e.g. B.TECH COMPUTER SCIENCE & ENGINEERING),
     // automatically sync the Department field if the user hasn't manually overridden it.
     let departmentEditedManually = false;
