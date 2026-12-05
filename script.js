@@ -1,6 +1,6 @@
 /* ==========================================================================
    OUTR LAB COVER GENERATOR - JAVASCRIPT ENGINE
-   Real-time Preview & PDF/PNG Export
+   Real-time Preview & Vector PDF Export
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -174,19 +174,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resetBtn.addEventListener('click', () => {
         labNameInput.value = '';
-        docTypeInput.value = 'LAB RECORD';
         degreeBranchInput.value = '';
         semesterInput.value = '';
-        submittedByLabelInput.value = 'SUBMITTED BY :';
         studentNameInput.value = '';
         regNoInput.value = '';
         groupInput.value = '';
         sectionInput.value = '';
         departmentInput.value = '';
         departmentEditedManually = false;
-        universityInput.value = 'ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH';
-        addressInput.value = 'Techno Campus, Ghatikia, Bhubaneswar, 751029';
-        
+
         updatePreview();
     });
 
@@ -325,13 +321,13 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePreview();
     }
 
-    async function generateA4Canvas(customScale) {
+    async function generateA4Canvas() {
         if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
         }
 
         const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const exportScale = customScale || (isMobile ? 4.5 : 6.0);
+        const exportScale = isMobile ? 4.5 : 6.0;
 
         return await html2canvas(coverSheet, {
             scale: exportScale,
