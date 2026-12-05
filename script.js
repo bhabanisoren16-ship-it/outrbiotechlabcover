@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const branchVal = degreeBranchInput.value.trim();
         let formattedBranch = 'B.TECH';
         if (branchVal && branchVal.toUpperCase() !== 'BRANCH NAME') {
-            const cleanBranch = branchVal.replace(/^B\.?\s*TECH\s*/i, '').trim();
+            const cleanBranch = branchVal.replace(/^B\.?\s*TECH(?:\s+|$)/i, '').trim();
             formattedBranch = cleanBranch ? `B.TECH ${cleanBranch.toUpperCase()}` : 'B.TECH';
         } else {
             formattedBranch = 'B.TECH';
@@ -91,20 +91,20 @@ document.addEventListener('DOMContentLoaded', () => {
         prevSubmittedByLabel.textContent = submittedByLabelInput.value.trim() || 'SUBMITTED BY :';
         
         const nameVal = studentNameInput.value.trim();
-        const cleanName = nameVal ? nameVal.replace(/^NAME\s*[-:]?\s*/i, '').trim() : '';
+        const cleanName = nameVal ? nameVal.replace(/^NAME(?:\s*[-:]\s*|\s+)/i, '').trim() : '';
         if (prevStudentNameVal) prevStudentNameVal.textContent = cleanName;
         
         const regVal = regNoInput.value.trim();
-        const cleanReg = regVal ? regVal.replace(/^REGD(\s*NO\.?)?\s*[-:]?\s*/i, '').trim() : '';
+        const cleanReg = regVal ? regVal.replace(/^REGD(?:\s*NO\.?)?(?:\s*[-:]\s*|\s+)/i, '').trim() : '';
         if (prevRegNoVal) prevRegNoVal.textContent = cleanReg;
         
         const groupVal = groupInput.value.trim();
-        const cleanGroup = groupVal ? groupVal.replace(/^GROUP\s*[-:]?\s*/i, '').trim() : '';
+        const cleanGroup = groupVal ? groupVal.replace(/^GROUP(?:\s*[-:]\s*|\s+)/i, '').trim() : '';
         if (prevGroupVal) prevGroupVal.textContent = cleanGroup;
 
         const sectionVal = sectionInput.value.trim();
         if (sectionVal) {
-            const cleanSection = sectionVal.replace(/^SECTION\s*[-:]?\s*/i, '').trim();
+            const cleanSection = sectionVal.replace(/^SECTION(?:\s*[-:]\s*|\s+)/i, '').trim();
             if (prevSectionVal) prevSectionVal.textContent = cleanSection;
             prevSectionRow?.classList.remove('hidden');
         } else {
@@ -468,6 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Ensure a space separates adjacent inline spans (e.g. .info-label and .info-value)
             const needsLeadingSpace = lines.length > 0 && parentEl.classList.contains('info-value');
+            let addedSpace = false;
 
             for (let i = 0; i < rawText.length; i++) {
                 range.setStart(textNode, i);
@@ -485,14 +486,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     targetLine.bottom = Math.max(targetLine.bottom, rect.bottom);
                 }
 
-                if (needsLeadingSpace && i === 0 && targetLine.text && !targetLine.text.endsWith(' ')) {
-                    targetLine.text += ' ';
+                if (needsLeadingSpace && !addedSpace) {
+                    if (targetLine.text && !targetLine.text.endsWith(' ')) {
+                        targetLine.text += ' ';
+                    }
+                    addedSpace = true;
                 }
                 targetLine.text += ch;
             }
         }
 
         return lines
+            .sort((a, b) => a.top - b.top)
             .map(line => ({ ...line, text: line.text.replace(/\s+/g, ' ').trim() }))
             .filter(line => line.text.length > 0);
     }
@@ -513,7 +518,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sandbox.style.top = '0';
         sandbox.style.width = '794px';
         sandbox.style.height = '1123px';
-        sandbox.style.visibility = 'hidden';
+        sandbox.style.opacity = '0';
         sandbox.style.pointerEvents = 'none';
         sandbox.style.zIndex = '-1';
 
@@ -530,8 +535,27 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(sandbox);
 
         try {
-            const allText = clonedSheet.innerText || '';
-            if (!/^[\u0000-\u00ff]*$/.test(allText)) {
+            const textIds = [
+                'prevLabName',
+                'prevDocType',
+                'prevDegreeBranch',
+                'prevSemester',
+                'prevSubmittedByLabel',
+                'prevStudentNameRow',
+                'prevRegNoRow',
+                'prevGroupRow',
+                'prevSectionRow',
+                'prevDepartment',
+                'prevUniversity',
+                'prevAddress'
+            ];
+
+            const visibleText = textIds
+                .map(id => clonedSheet.querySelector(`#${id}`))
+                .filter(el => el && !el.classList.contains('hidden'))
+                .map(el => el.textContent || '')
+                .join(' ');
+            if (!/^[\u0000-\u00ff]*$/.test(visibleText)) {
                 return null; // Fall back to ultra-high-DPI raster for non-Latin-1 scripts
             }
 
@@ -575,8 +599,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 2. Original uncompressed PNG logo embedded directly without resampling
             const logoEl = clonedSheet.querySelector('#prevLogo');
+            const liveLogoEl = document.getElementById('prevLogo');
             if (logoEl) {
-                const logoDataUrl = await loadLogoPngDataUrl(logoEl);
+                const logoDataUrl = await loadLogoPngDataUrl(liveLogoEl || logoEl);
                 if (logoDataUrl) {
                     const lr = logoEl.getBoundingClientRect();
                     pdf.addImage(
@@ -593,21 +618,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // 3. Infinite-resolution vector text matching DOM line positions
-            const textIds = [
-                'prevLabName',
-                'prevDocType',
-                'prevDegreeBranch',
-                'prevSemester',
-                'prevSubmittedByLabel',
-                'prevStudentNameRow',
-                'prevRegNoRow',
-                'prevGroupRow',
-                'prevSectionRow',
-                'prevDepartment',
-                'prevUniversity',
-                'prevAddress'
-            ];
-
             pdf.setTextColor(0, 0, 0);
             textIds.forEach(id => {
                 const el = clonedSheet.querySelector(`#${id}`);

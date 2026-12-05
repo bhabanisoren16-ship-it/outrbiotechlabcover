@@ -105,6 +105,7 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;
 }
 
 /* Top Navigation Bar */
@@ -1172,12 +1173,23 @@ textarea[readonly]:focus {
     .app-header {
         padding: 0 16px;
     }
+    .header-credit-badge {
+        font-size: 0.62rem;
+        padding: 3px 9px;
+        margin-left: 6px;
+    }
     .header-actions {
         gap: 6px;
     }
     .header-actions .btn {
         padding: 6px 10px;
         font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 980px) {
+    .header-credit-badge {
+        display: none;
     }
 }
 
@@ -1707,21 +1719,35 @@ textarea[readonly]:focus {
 
     .workspace,
     .preview-area,
-    .paper-viewport {
+    .paper-viewport,
+    .app-container {
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
         width: 100% !important;
-        height: 100% !important;
+        height: auto !important;
         overflow: visible !important;
         display: block !important;
     }
 
-    .a4-sheet {
+    .a4-sheet-wrapper {
         width: 210mm !important;
         height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .a4-sheet {
+        position: static !important;
+        zoom: 1 !important;
+        width: 210mm !important;
+        min-width: 210mm !important;
+        max-width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
         max-height: 297mm !important;
-        transform: scale(1) !important;
+        transform: none !important;
+        -webkit-transform: none !important;
         box-shadow: none !important;
         padding: 1.4cm !important;
         margin: 0 auto !important;
