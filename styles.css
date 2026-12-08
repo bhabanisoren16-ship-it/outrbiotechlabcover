@@ -96,6 +96,7 @@ body {
     flex-direction: column;
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
 }
 
 /* Top Navigation Bar */
@@ -266,16 +267,31 @@ body {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    padding: 18px 20px 24px;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 32px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    padding: 18px 20px 48px;
     gap: 16px;
 }
 
 .sidebar::-webkit-scrollbar {
-    width: 5px;
+    width: 8px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
 }
 .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.42);
+    border: 2px solid transparent;
+    background-clip: content-box;
 }
 
 .sidebar-header {
@@ -744,20 +760,35 @@ textarea[readonly]:focus {
 .paper-viewport {
     flex: 1;
     overflow: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    display: block;
+    padding: 40px 40px 64px 40px;
     background: transparent;
 }
 
 .paper-viewport::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
+}
+.paper-viewport::-webkit-scrollbar-track {
+    background: transparent;
 }
 .paper-viewport::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.26);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+.paper-viewport::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.44);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+.paper-viewport::-webkit-scrollbar-corner {
+    background: transparent;
 }
 
 /* A4 Sheet Wrapper for responsive zoom and centering */
@@ -1143,11 +1174,14 @@ textarea[readonly]:focus {
     .workspace {
         flex-direction: column;
         overflow-y: auto;
+        overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
         position: relative;
         flex: 1 1 0;
         min-height: 0;
         scroll-behavior: smooth;
+        scroll-padding-top: 12px;
+        scroll-padding-bottom: 48px;
     }
 
     /* Unified continuous scroll layout: Both Edit Details form AND Preview Page are displayed together */
@@ -1158,7 +1192,7 @@ textarea[readonly]:focus {
         height: auto;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
-        padding: 16px 14px 20px 14px;
+        padding: 16px 14px 28px 14px;
         overflow: visible;
         display: block !important;
         background: var(--bg-surface);
@@ -1175,7 +1209,7 @@ textarea[readonly]:focus {
         flex-direction: column;
         overflow: visible;
         background: transparent;
-        padding-bottom: 48px;
+        padding-bottom: 64px;
     }
 
     .preview-toolbar {
@@ -1218,19 +1252,18 @@ textarea[readonly]:focus {
     .paper-viewport {
         height: auto;
         min-height: 480px;
-        padding: 16px 8px 40px 8px;
-        overflow-x: hidden;
+        padding: 16px 12px 56px 12px;
+        overflow-x: auto;
         overflow-y: visible;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
+        -webkit-overflow-scrolling: touch;
+        display: block;
         width: 100%;
         box-sizing: border-box;
     }
 
     .a4-sheet-wrapper {
         margin: 0 auto;
-        max-width: 100%;
+        max-width: none;
     }
 }
 

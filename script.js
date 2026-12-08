@@ -252,8 +252,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
 
     const workspace = document.querySelector('.workspace');
+    let isProgrammaticScroll = false;
+    let programmaticScrollTimer;
 
     function switchMobileTab(target) {
+        clearTimeout(programmaticScrollTimer);
+        isProgrammaticScroll = true;
+        programmaticScrollTimer = setTimeout(() => {
+            isProgrammaticScroll = false;
+        }, 550);
+
         if (target === 'preview') {
             tabFormBtn?.classList.remove('active');
             tabPreviewBtn?.classList.add('active');
@@ -265,10 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
-            requestAnimationFrame(() => {
-                autoFit();
-                setTimeout(autoFit, 120);
-            });
         } else {
             tabPreviewBtn?.classList.remove('active');
             tabFormBtn?.classList.add('active');
@@ -285,9 +289,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Scroll-spy to highlight active tab when user scrolls
     if (workspace) {
         workspace.addEventListener('scroll', () => {
-            if (window.innerWidth > 900) return;
+            if (window.innerWidth > 900 || isProgrammaticScroll) return;
             const previewTop = previewArea?.offsetTop || 600;
-            if (workspace.scrollTop >= previewTop - 150) {
+            const atBottom = workspace.scrollTop + workspace.clientHeight >= workspace.scrollHeight - 24;
+            if (atBottom || workspace.scrollTop >= previewTop - 150) {
                 tabFormBtn?.classList.remove('active');
                 tabPreviewBtn?.classList.add('active');
             } else {
