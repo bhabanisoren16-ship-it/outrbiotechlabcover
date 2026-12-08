@@ -1079,8 +1079,8 @@ textarea[readonly]:focus {
 }
 
 .mobile-back-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
 }
 
 /* Tablet Landscape & Compact Desktop (<= 1100px) */
@@ -1236,6 +1236,10 @@ textarea[readonly]:focus {
 
 /* Tablet & Phone Landscape Mode: Side-by-side view */
 @media (max-width: 900px) and (orientation: landscape) {
+    .mobile-nav-bar,
+    .mobile-back-btn {
+        display: none !important;
+    }
     .workspace {
         flex-direction: row;
         overflow: hidden;
@@ -1247,10 +1251,13 @@ textarea[readonly]:focus {
         overflow-y: auto;
         border-right: 1px solid var(--border-color);
         border-bottom: none;
+        padding-bottom: 16px;
     }
     .preview-area {
         width: 54%;
         height: 100%;
+        min-height: 0;
+        padding-bottom: 0;
         flex: 1 1 0;
         overflow: hidden;
     }

@@ -243,6 +243,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Auto fit initial view on load
     setTimeout(autoFit, 150);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(autoFit);
+    }
 
     // ==========================================================================
     // Mobile View Navigation (Smooth Scroll between Form & Preview)
@@ -358,8 +361,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     clonedDoc.body.style.overflow = 'hidden';
                 }
 
+                const clonedWorkspace = clonedDoc.querySelector('.workspace');
+                if (clonedWorkspace) {
+                    clonedWorkspace.scrollTop = 0;
+                    clonedWorkspace.scrollLeft = 0;
+                }
+
                 const clonedViewport = clonedDoc.getElementById('paperViewport');
                 if (clonedViewport) {
+                    clonedViewport.scrollTop = 0;
+                    clonedViewport.scrollLeft = 0;
                     clonedViewport.style.zoom = '1';
                     clonedViewport.style.padding = '0';
                     clonedViewport.style.margin = '0';
@@ -556,6 +567,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const sheetRect = clonedSheet.getBoundingClientRect();
+            if (!sheetRect.width || !sheetRect.height) {
+                return null;
+            }
             const pxToMmX = 210 / sheetRect.width;
             const pxToMmY = 297 / sheetRect.height;
 
