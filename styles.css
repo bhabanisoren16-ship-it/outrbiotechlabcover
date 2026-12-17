@@ -1251,10 +1251,13 @@ textarea[readonly]:focus {
 
     .paper-viewport {
         height: auto;
-        min-height: 480px;
+        min-height: 0;
         padding: 16px 12px 56px 12px;
         overflow-x: auto;
-        overflow-y: visible;
+        overflow-y: hidden;
+        overscroll-behavior: auto;
+        scroll-behavior: auto;
+        touch-action: pan-x pan-y;
         -webkit-overflow-scrolling: touch;
         display: block;
         width: 100%;

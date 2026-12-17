@@ -231,14 +231,20 @@ document.addEventListener('DOMContentLoaded', () => {
     zoomOutBtn.addEventListener('click', () => setZoom(currentZoom - 0.1));
     zoomFitBtn.addEventListener('click', autoFit);
 
-    // Responsive window resize & orientation re-fit
+    // Responsive window resize & orientation re-fit (ignore mobile address-bar height-only resizes)
     let resizeTimeout;
+    let lastWindowWidth = window.innerWidth;
     window.addEventListener('resize', () => {
+        if (window.innerWidth === lastWindowWidth) return;
+        lastWindowWidth = window.innerWidth;
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(autoFit, 100);
     });
     window.addEventListener('orientationchange', () => {
-        setTimeout(autoFit, 200);
+        setTimeout(() => {
+            lastWindowWidth = window.innerWidth;
+            autoFit();
+        }, 200);
     });
 
     // Auto fit initial view on load
